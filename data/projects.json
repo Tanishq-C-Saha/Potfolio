@@ -1,0 +1,566 @@
+[
+  {
+    "id": "helixnav",
+    "title": "HelixNav",
+    "tagline": "Teaching a Unitree Go2 quadruped to walk and navigate with hierarchical reinforcement learning.",
+    "cat": "Robotics",
+    "year": "2026",
+    "status": "Locomotion policy working",
+    "role": "RL, reward design, simulation",
+    "team": "with Harsimran",
+    "art": "quadruped",
+    "cover": "",
+    "video": "/media/helixnav.mp4",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "Isaac Lab",
+      "PPO",
+      "Hierarchical RL",
+      "Python"
+    ],
+    "story": "HelixNav (it started life as NeuroGait) splits the problem in two: a low-level policy that learns to walk, and a high-level policy that decides where to go. Everything trains in NVIDIA Isaac Lab on a simulated Unitree Go2.\n\nMost of the work lived in the reward: shaping it, catching the policy exploiting it, and shaping it again. The walking part, inspired by Rudin et al.'s “Learning to Walk in Minutes”, also became its own RL course project.",
+    "specs": [
+      {
+        "label": "Robot",
+        "value": "Unitree Go2 (simulated)"
+      },
+      {
+        "label": "Simulator",
+        "value": "NVIDIA Isaac Lab"
+      },
+      {
+        "label": "Algorithm",
+        "value": "PPO"
+      },
+      {
+        "label": "Structure",
+        "value": "Navigation policy over a locomotion policy"
+      }
+    ],
+    "steps": [
+      "Spawn the Go2 and rigid obstacles in Isaac Lab",
+      "Train a low-level walking policy with PPO",
+      "Shape rewards and patch exploits as they show up",
+      "Stack a navigation policy on the walking checkpoint"
+    ],
+    "notes": [
+      "Debugged NaN pose readings and USD prim paths along the way",
+      "Reward hacking is a feature until it isn't"
+    ],
+    "links": []
+  },
+  {
+    "id": "hexapod",
+    "title": "Hexapod",
+    "tagline": "Six-legged locomotion learned with reinforcement learning.",
+    "cat": "Robotics",
+    "year": "2026",
+    "status": "In progress",
+    "role": "",
+    "team": "",
+    "art": "hexapod",
+    "cover": "",
+    "video": "/media/hexapod.mp4",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "Reinforcement learning",
+      "Simulation"
+    ],
+    "story": "A six-legged walker whose gait is learned rather than hand-coded.",
+    "specs": [],
+    "steps": [],
+    "notes": [],
+    "links": []
+  },
+  {
+    "id": "rover",
+    "title": "Rover",
+    "tagline": "A phone-controlled rover with a Raspberry Pi camera streaming live video.",
+    "cat": "Robotics",
+    "year": "2026",
+    "status": "Short range working",
+    "role": "Hardware, firmware, networking",
+    "team": "",
+    "art": "rover",
+    "cover": "",
+    "video": "",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "ESP32",
+      "ESP-NOW",
+      "Raspberry Pi 5",
+      "Python",
+      "UART"
+    ],
+    "story": "Version one was two ESP32s: a controller board hosting a control page as a Wi-Fi access point, talking to the rover over ESP-NOW. LoRa was next, and it lost too many packets indoors.\n\nSo the rover got a brain transplant. A Raspberry Pi 5 now runs the hotspot and the web UI, streams the camera and saves images, and sends drive commands to the rover's ESP32 over UART.",
+    "specs": [
+      {
+        "label": "Drive controller",
+        "value": "ESP32"
+      },
+      {
+        "label": "Hub",
+        "value": "Raspberry Pi 5 (8 GB)"
+      },
+      {
+        "label": "Control",
+        "value": "Pi hotspot + web UI on the phone"
+      },
+      {
+        "label": "Link to motors",
+        "value": "UART, Pi → ESP32"
+      },
+      {
+        "label": "Camera",
+        "value": "Pi camera: live feed + image capture"
+      }
+    ],
+    "steps": [
+      "Phone joins the rover's Wi-Fi",
+      "Web UI sends drive commands to the Pi",
+      "Pi relays them to the ESP32 over UART",
+      "Camera streams back to the same page"
+    ],
+    "notes": [
+      "LoRa dropped too many packets indoors, so the architecture changed",
+      "Long range over 4G is next"
+    ],
+    "links": []
+  },
+  {
+    "id": "lunar-dock",
+    "title": "Lunar Dock",
+    "tagline": "An ESP32-S3 desk clock and media dock with a 2.8\" touch display in an enclosure I designed.",
+    "cat": "Embedded",
+    "year": "2026",
+    "status": "Building",
+    "role": "Hardware, firmware, enclosure, UI",
+    "team": "",
+    "art": "dock",
+    "cover": "",
+    "video": "",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "ESP32-S3",
+      "PlatformIO",
+      "C++",
+      "SPI TFT",
+      "3D design"
+    ],
+    "story": "A bedside and desk dock that wants to feel like a finished product: StandBy-style clock faces, smooth app-like screens, and a Steam Deck-inspired media view.\n\nPlanned screens include Spotify now-playing with album art, a Pomodoro timer, notes and to-dos, and a home screen you arrange from a web dashboard. An MPU6050 rotates the UI when the dock is turned.",
+    "specs": [
+      {
+        "label": "MCU",
+        "value": "ESP32-S3"
+      },
+      {
+        "label": "Display",
+        "value": "2.8\" SPI TFT, XPT2046 touch"
+      },
+      {
+        "label": "Input",
+        "value": "3 mechanical keys"
+      },
+      {
+        "label": "Sensors",
+        "value": "RTC, MPU6050"
+      },
+      {
+        "label": "Power",
+        "value": "1500 mAh LiPo"
+      },
+      {
+        "label": "Extras",
+        "value": "NeoPixel, buzzer"
+      },
+      {
+        "label": "Enclosure",
+        "value": "Custom 3D design"
+      }
+    ],
+    "steps": [
+      "Stage 1: display, keys, RTC and orientation",
+      "Screens with their own states and animations",
+      "Spotify, Pomodoro and notes",
+      "Web dashboard for the home screen"
+    ],
+    "notes": [
+      "The boot screen signs off “by Tanny”"
+    ],
+    "links": []
+  },
+  {
+    "id": "moji",
+    "title": "MOJI",
+    "tagline": "A pocket desk companion with Cozmo-style eyes, a pixel-art menu and a dino runner game.",
+    "cat": "Embedded",
+    "year": "2026",
+    "status": "Firmware v2",
+    "role": "Hardware + firmware",
+    "team": "",
+    "art": "moji",
+    "cover": "",
+    "video": "",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "XIAO ESP32-S3",
+      "PlatformIO",
+      "Adafruit GFX",
+      "NVS"
+    ],
+    "story": "MOJI idles with animated eyes and wakes into a retro pixel-art menu. Firmware v2 adds a colour picker with eight presets, a dino runner with a saved high score, and settings for mute and LED brightness.\n\nThe keys wear mechanical keyboard caps: up, down, OK and back.",
+    "specs": [
+      {
+        "label": "MCU",
+        "value": "Seeed XIAO ESP32-S3"
+      },
+      {
+        "label": "Display",
+        "value": "1.3\" OLED (SH1106)"
+      },
+      {
+        "label": "LEDs",
+        "value": "5 NeoPixels"
+      },
+      {
+        "label": "Input",
+        "value": "4 keys with mechanical keycaps"
+      },
+      {
+        "label": "Sound",
+        "value": "Passive buzzer"
+      },
+      {
+        "label": "Power",
+        "value": "750 mAh LiPo"
+      }
+    ],
+    "steps": [],
+    "notes": [
+      "Mood Lamp and Notifier modes are next"
+    ],
+    "links": []
+  },
+  {
+    "id": "tactilesight",
+    "title": "TactileSight",
+    "tagline": "A haptic navigation cap that turns a depth map into touch on the forehead.",
+    "cat": "Robotics",
+    "year": "2026",
+    "status": "Award winner",
+    "role": "Hardware & IoT",
+    "team": "Team lead: Harsimran",
+    "art": "cap",
+    "cover": "",
+    "video": "",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "Snapdragon",
+      "Arduino UNO Q",
+      "Orbbec Astra",
+      "Haptics"
+    ],
+    "story": "Instead of a cane, the wearer feels the scene. A depth camera on the cap's brim maps what is ahead, and motors inside the cap press that map onto the forehead.\n\nI built the haptic band embedded in the cap, soldered the motor drivers and handled the embedded side. The prototype came together in 24 hours.",
+    "specs": [
+      {
+        "label": "Depth camera",
+        "value": "Orbbec Astra on the brim"
+      },
+      {
+        "label": "Haptics",
+        "value": "27 motors inside the cap"
+      },
+      {
+        "label": "Compute",
+        "value": "Snapdragon + Arduino UNO Q"
+      },
+      {
+        "label": "Voice",
+        "value": "Sarvam AI, multilingual"
+      },
+      {
+        "label": "Build time",
+        "value": "24 hours"
+      }
+    ],
+    "steps": [],
+    "notes": [
+      "Multi-Device Innovation Award, Snapdragon Multiverse AI Hackathon 2026",
+      "Top 60 of 10,000+ teams"
+    ],
+    "links": []
+  },
+  {
+    "id": "aura-band",
+    "title": "Aura Band",
+    "tagline": "A wrist-worn SOS band that detects falls and alerts emergency contacts through the phone.",
+    "cat": "Embedded",
+    "year": "2026",
+    "status": "In progress",
+    "role": "Hardware, firmware, companion app",
+    "team": "",
+    "art": "band",
+    "cover": "",
+    "video": "",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "ESP32-S3",
+      "MPU6050",
+      "TinyML",
+      "BLE",
+      "Android"
+    ],
+    "story": "When the band detects a fall, it buzzes and gives the wearer a moment to cancel. If nobody cancels, the companion Android app sends an SMS with a GPS map link to saved emergency contacts.\n\nFall detection runs as a TinyML model trained on wrist datasets, so the firmware's BLE events stay the same while the model improves.",
+    "specs": [
+      {
+        "label": "MCU",
+        "value": "ESP32-S3-DevKitC-1"
+      },
+      {
+        "label": "Motion",
+        "value": "MPU6050 + TinyML fall model"
+      },
+      {
+        "label": "Microphone",
+        "value": "INMP441 (scream detection, planned)"
+      },
+      {
+        "label": "Link",
+        "value": "BLE to Android app"
+      },
+      {
+        "label": "Alerts",
+        "value": "SMS + GPS map link"
+      },
+      {
+        "label": "Feedback",
+        "value": "Vibration motor, buzzer, 2 buttons"
+      }
+    ],
+    "steps": [
+      "MPU6050 streams motion",
+      "Model flags a fall",
+      "Band buzzes; cancel button gives a way out",
+      "Phone sends SMS + location"
+    ],
+    "notes": [],
+    "links": []
+  },
+  {
+    "id": "water-monitor",
+    "title": "WaterMonitor",
+    "tagline": "A boat that samples water quality and streams readings to a Wi-Fi dashboard.",
+    "cat": "Embedded",
+    "year": "2026",
+    "status": "Prototype",
+    "role": "Hardware + firmware",
+    "team": "",
+    "art": "boat",
+    "cover": "",
+    "video": "",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "ESP32",
+      "WebSocket",
+      "BLDC",
+      "L298N"
+    ],
+    "story": "An ESP32 boat that steers with two rear propellers and lowers its sensor probe on a pulley. Readings stream live to a dashboard served from the boat's own Wi-Fi.",
+    "specs": [
+      {
+        "label": "MCU",
+        "value": "ESP32 DevKit"
+      },
+      {
+        "label": "Sensors",
+        "value": "DS18B20 temperature, TDS, turbidity"
+      },
+      {
+        "label": "Sampling",
+        "value": "Pulley driven by an L298N"
+      },
+      {
+        "label": "Propulsion",
+        "value": "2 BLDC motors + ESCs, differential thrust"
+      },
+      {
+        "label": "Dashboard",
+        "value": "Wi-Fi AP + WebSocket"
+      }
+    ],
+    "steps": [],
+    "notes": [
+      "TDS and turbidity still need proper calibration"
+    ],
+    "links": []
+  },
+  {
+    "id": "medilot",
+    "title": "MediLot",
+    "tagline": "A smart medication dispenser built on ESP32.",
+    "cat": "Embedded",
+    "year": "2026",
+    "status": "Device complete",
+    "role": "",
+    "team": "",
+    "art": "dispenser",
+    "cover": "",
+    "video": "",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "ESP32"
+    ],
+    "story": "Built stage by stage, understanding each layer of the code before moving to the next.",
+    "specs": [],
+    "steps": [],
+    "notes": [],
+    "links": []
+  },
+  {
+    "id": "hostel-power",
+    "title": "Smart Hostel Power",
+    "tagline": "Prepaid, RFID-gated electricity for hostel rooms with live energy metering.",
+    "cat": "Embedded",
+    "year": "2026",
+    "status": "Prototype",
+    "role": "Hardware + firmware",
+    "team": "",
+    "art": "meter",
+    "cover": "",
+    "video": "",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "ESP32",
+      "RFID",
+      "PZEM-004T",
+      "OLED"
+    ],
+    "story": "Tap a registered card and the relay switches the room's supply on. A PZEM-004T meters the energy used against a prepaid balance, and a small admin dashboard served from the device sets each card's name and balance.",
+    "specs": [
+      {
+        "label": "MCU",
+        "value": "ESP32"
+      },
+      {
+        "label": "Access",
+        "value": "MFRC522 RFID"
+      },
+      {
+        "label": "Metering",
+        "value": "PZEM-004T-010A"
+      },
+      {
+        "label": "Display",
+        "value": "SH1106 OLED"
+      },
+      {
+        "label": "Switching",
+        "value": "Relay"
+      }
+    ],
+    "steps": [],
+    "notes": [],
+    "links": []
+  },
+  {
+    "id": "trustanchor",
+    "title": "TrustAnchor",
+    "tagline": "Sign a credential offline, verify it anywhere from its QR code.",
+    "cat": "Software",
+    "year": "2026",
+    "status": "End-to-end issuance working",
+    "role": "Architecture + full stack",
+    "team": "",
+    "art": "trust",
+    "cover": "",
+    "video": "",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "Ed25519",
+      "CBOR",
+      "React Native",
+      "FastAPI",
+      "React",
+      "PostgreSQL"
+    ],
+    "story": "Certificates are signed by an offline CLI so no private key ever touches the networked backend. The signed payload lives in the QR code, so a phone can verify a document without asking a database.\n\nA second engine runs document forensics on the server, and a combiner turns both into one verdict: verified, needs review or rejected.",
+    "specs": [
+      {
+        "label": "Signing",
+        "value": "Ed25519, offline CLI, YubiKey-backed"
+      },
+      {
+        "label": "Payload",
+        "value": "CBOR in the QR"
+      },
+      {
+        "label": "Verifier",
+        "value": "Expo React Native app"
+      },
+      {
+        "label": "Forensics",
+        "value": "FastAPI pipeline"
+      },
+      {
+        "label": "Issuer portal",
+        "value": "React/Vite Template Studio"
+      }
+    ],
+    "steps": [],
+    "notes": [
+      "A security audit caught a “poisoned public key” attack vector"
+    ],
+    "links": []
+  },
+  {
+    "id": "firefighter-jetbot",
+    "title": "FireFighter JetBot",
+    "tagline": "Edge-AI fire detection on a Jetson with YOLOv8n running on TensorRT.",
+    "cat": "AI",
+    "year": "",
+    "status": "Done",
+    "role": "",
+    "team": "",
+    "art": "jetbot",
+    "cover": "",
+    "video": "",
+    "videoLink": "",
+    "gallery": [],
+    "stack": [
+      "YOLOv8n",
+      "ONNX",
+      "TensorRT",
+      "ROS 2",
+      "Docker"
+    ],
+    "story": "A JetBot that spots fire with a YOLOv8n model exported to ONNX and TensorRT, and reacts through a ROS 2 state machine running in Docker.",
+    "specs": [
+      {
+        "label": "Model",
+        "value": "YOLOv8n → ONNX → TensorRT"
+      },
+      {
+        "label": "Runtime",
+        "value": "ROS 2 in Docker"
+      },
+      {
+        "label": "Control",
+        "value": "State machine"
+      }
+    ],
+    "steps": [],
+    "notes": [],
+    "links": []
+  }
+]

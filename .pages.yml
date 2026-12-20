@@ -1,0 +1,203 @@
+# Pages CMS setup: this file tells the admin (app.pagescms.org) which forms to show.
+# You normally never need to touch it.
+
+media:
+  input: media
+  output: /media
+
+content:
+  - name: projects
+    label: Projects
+    type: file
+    path: data/projects.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: tagline
+        label: One-liner
+        type: string
+        description: One sentence shown on the card and at the top of the project page.
+      - name: cat
+        label: Category
+        type: string
+        description: 'Used for the filter buttons, e.g. **Robotics**, **Embedded**, **Software**, **AI**. Type a new one to make a new filter.'
+      - name: year
+        label: Year
+        type: string
+      - name: status
+        label: Status
+        type: string
+        description: e.g. Prototype, In progress, Award winner
+      - name: role
+        label: My role
+        type: string
+      - name: team
+        label: Team
+        type: string
+      - name: art
+        label: Line drawing on the card
+        type: select
+        options:
+          values:
+            - { value: quadruped, label: Quadruped robot }
+            - { value: hexapod, label: Hexapod }
+            - { value: rover, label: Rover }
+            - { value: dock, label: Desk dock / screen }
+            - { value: moji, label: Small gadget with eyes }
+            - { value: cap, label: Cap / wearable on head }
+            - { value: band, label: Wrist band }
+            - { value: boat, label: Boat }
+            - { value: dispenser, label: Dispenser box }
+            - { value: meter, label: Meter + RFID card }
+            - { value: trust, label: Document + QR }
+            - { value: jetbot, label: Small bot with camera }
+      - name: video
+        label: Working video
+        type: file
+        description: 'MP4 or WebM, **under 24 MB** (compress longer clips). Plays when someone hovers the card, and on the project page.'
+        options:
+          extensions: [mp4, webm]
+          maxsize: 24MB
+      - name: videoLink
+        label: Or a YouTube link
+        type: string
+        description: For longer demos. Used only if no video file is uploaded above.
+      - name: cover
+        label: Card photo
+        type: image
+        description: Fades in when someone hovers the card (if there is no video). Also shown on the project page instead of the drawing.
+      - name: gallery
+        label: Photos
+        type: image
+        description: Shown at the bottom of the project page and in the “On the bench” strip.
+        options:
+          multiple: true
+      - name: stack
+        label: Stack / tools
+        type: string
+        list: true
+      - name: story
+        label: How it works
+        type: text
+        description: Leave an empty line between paragraphs.
+      - name: steps
+        label: Steps
+        type: string
+        list: true
+      - name: notes
+        label: Margin notes
+        type: string
+        list: true
+        description: Short handwritten-style notes next to the story, e.g. lessons or awards.
+      - name: specs
+        label: Spec sheet
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: value
+            type: string
+      - name: links
+        label: Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+            description: e.g. GitHub, Report, Demo
+          - name: url
+            label: URL (https://…)
+            type: string
+      - name: id
+        label: Page address (optional)
+        type: string
+        description: 'The bit after # in the link, e.g. **lunar-dock**. Leave empty to make one from the title.'
+
+  - name: profile
+    label: Profile
+    type: file
+    path: data/profile.json
+    fields:
+      - name: name
+        label: Name
+        type: string
+      - name: sig
+        label: Signature in the footer
+        type: string
+      - name: hello
+        label: Greeting above your name
+        type: string
+      - name: bio
+        label: Short intro
+        type: text
+      - name: edu
+        label: Education line
+        type: string
+      - name: location
+        label: Location
+        type: string
+      - name: award
+        label: Award (yellow box)
+        type: string
+      - name: hand
+        label: Handwriting style
+        type: select
+        options:
+          values:
+            - { value: pen, label: Pen (thin cursive) }
+            - { value: marker, label: Marker (Comic Sans style) }
+      - name: heroVideo
+        label: Video inside the blue frame (optional)
+        type: file
+        description: Replaces the robot drawing on the home page. MP4 under 24 MB.
+        options:
+          extensions: [mp4, webm]
+          maxsize: 24MB
+      - name: about
+        label: About
+        type: text
+        description: Leave an empty line between paragraphs.
+      - name: photo
+        label: Your photo for About (optional)
+        type: image
+      - name: highlights
+        label: Margin notes in About
+        type: string
+        list: true
+      - name: tools
+        label: Toolbox
+        type: object
+        list: true
+        fields:
+          - name: group
+            label: Group
+            type: string
+          - name: items
+            label: Items (comma separated)
+            type: text
+      - name: cta
+        label: Line under “Let's build something”
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: github
+        label: GitHub URL
+        type: string
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+      - name: resume
+        label: Résumé link (or upload a PDF to media and paste /media/name.pdf)
+        type: string
+      - name: doodle
+        label: Your own doodle next to the blue frame (optional)
+        type: image
+        description: A PNG with a transparent background, white lines look best.
+      - name: doodle2
+        label: Your own doodle in the contact band (optional)
+        type: image

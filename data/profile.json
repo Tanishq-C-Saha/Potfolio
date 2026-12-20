@@ -1,0 +1,43 @@
+{
+  "name": "Tanishq",
+  "sig": "Tanny",
+  "hello": "hi, i'm",
+  "bio": "Electronics & computer engineering student who builds robots that learn to walk, rovers that see, and small desk gadgets with a personality.",
+  "edu": "B.E. Electronics & Computer · UIET, Panjab University",
+  "location": "Chandigarh, India",
+  "award": "Multi-Device Innovation Award, Snapdragon Multiverse AI Hackathon 2026",
+  "hand": "pen",
+  "heroVideo": "/media/hero.mp4",
+  "about": "Final-year B.E. Electronics & Computer Engineering at UIET, Panjab University, Chandigarh.\n\nMost of my projects start on paper and end on a breadboard: ESP32 firmware, motor drivers, 3D-designed enclosures, and lately reinforcement-learning policies that have to walk without falling over.",
+  "photo": "",
+  "highlights": [
+    "Multi-Device Innovation Award at the Qualcomm Snapdragon Multiverse AI Hackathon 2026, top 60 of 10,000+ teams",
+    "Internship project at IIT Kanpur: a MERN-stack car-parking booking system",
+    "8.83 CGPA, B.E. Electronics & Computer"
+  ],
+  "tools": [
+    {
+      "group": "Hardware",
+      "items": "ESP32, ESP32-S3, Seeed XIAO, Raspberry Pi 5, Jetson Nano, Arduino UNO Q, motor drivers, 3D enclosure design"
+    },
+    {
+      "group": "Firmware",
+      "items": "C / C++, PlatformIO, ESP-NOW, BLE, WebSocket, TinyML"
+    },
+    {
+      "group": "Robotics & AI",
+      "items": "Isaac Lab, PPO, hierarchical RL, ROS 2, YOLOv8, TensorRT"
+    },
+    {
+      "group": "Software",
+      "items": "Python, FastAPI, React, React Native, Node.js, Docker, Figma"
+    }
+  ],
+  "cta": "Internships, collabs, or a robot that keeps falling over: happy to talk.",
+  "email": "",
+  "github": "",
+  "linkedin": "",
+  "resume": "",
+  "doodle": "",
+  "doodle2": ""
+}
