@@ -1,19 +1,17 @@
 {
   "name": "Tanishq",
-  "sig": "Tanny",
+  "sig": "Tanny.ishq",
   "hello": "hi, i'm",
   "bio": "Electronics & computer engineering student who builds robots that learn to walk, rovers that see, and small desk gadgets with a personality.",
-  "edu": "B.E. Electronics & Computer · UIET, Panjab University",
-  "location": "Chandigarh, India",
+  "edu": "B.E. Electronics & Computer · Thapar Institute of Engineering and Technology",
+  "location": "Patiala, Punjab, India",
   "award": "Multi-Device Innovation Award, Snapdragon Multiverse AI Hackathon 2026",
   "hand": "pen",
   "heroVideo": "/media/hero.mp4",
-  "about": "Final-year B.E. Electronics & Computer Engineering at UIET, Panjab University, Chandigarh.\n\nMost of my projects start on paper and end on a breadboard: ESP32 firmware, motor drivers, 3D-designed enclosures, and lately reinforcement-learning policies that have to walk without falling over.",
-  "photo": "",
+  "about": "Final-year B.E. Electronics & Computer · Thapar Institute of Engineering and Technology, Patiala, Punjab, India\n\nMost of my projects start on paper and end on a breadboard: ESP32 firmware, motor drivers, 3D-designed enclosures, and lately reinforcement-learning policies that have to walk without falling over.",
   "highlights": [
     "Multi-Device Innovation Award at the Qualcomm Snapdragon Multiverse AI Hackathon 2026, top 60 of 10,000+ teams",
-    "Internship project at IIT Kanpur: a MERN-stack car-parking booking system",
-    "8.83 CGPA, B.E. Electronics & Computer"
+    "9.73 CGPA, B.E. Electronics & Computer"
   ],
   "tools": [
     {
@@ -34,10 +32,6 @@
     }
   ],
   "cta": "Internships, collabs, or a robot that keeps falling over: happy to talk.",
-  "email": "",
-  "github": "",
-  "linkedin": "",
-  "resume": "",
-  "doodle": "",
-  "doodle2": ""
+  "email": "tanishqsaha2004@gmail.com",
+  "github": "https://github.com/Tanishq-C-Saha"
 }
